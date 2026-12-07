@@ -3,25 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_0f027"]
 [ext_resource type="Script" uid="uid://c6f7um78s5tdy" path="res://src/core/physics/striker_launcher.gd" id="1_2c62f"]
 [ext_resource type="Script" uid="uid://bx6uaanded3uj" path="res://src/ui/power_meter_hud.gd" id="3_gyfs4"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_leg64"]
-friction = 0.25
-rough = true
-bounce = 0.35
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8mm7a"]
-albedo_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
-metallic = 1.0
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_4ybyv"]
-top_radius = 0.3
-bottom_radius = 0.35
-height = 0.15
-radial_segments = 20
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_eio1k"]
-height = 0.3
-radius = 0.35
+[ext_resource type="Script" uid="uid://cr7mwo35qen5b" path="res://src/games/billa/billa_match_manager.gd" id="4_d5x1h"]
+[ext_resource type="PackedScene" uid="uid://dviyvya52wyo" path="res://billa_piece.tscn" id="5_8mm7a"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gyfs4"]
 friction = 0.12
@@ -36,63 +19,19 @@ size = Vector3(0.4, 0.08, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gyfs4"]
 size = Vector3(0.69072264, 0.08, 0.7294922)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_leg64"]
+height = 1.0
+radius = 2.5
+
+[sub_resource type="TorusMesh" id="TorusMesh_eio1k"]
+inner_radius = 2.45
+outer_radius = 2.5
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leg64"]
 roughness_texture = ExtResource("1_0f027")
 roughness_texture_channel = 1
 
 [node name="main_scene" type="Node3D" unique_id=255780825]
-
-[node name="Billa" type="RigidBody3D" parent="." unique_id=712423921]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99030787, 0.5, -3.57513)
-mass = 0.05
-physics_material_override = SubResource("PhysicsMaterial_leg64")
-gravity_scale = 0.5
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Billa" unique_id=1324296639]
-material_override = SubResource("StandardMaterial3D_8mm7a")
-mesh = SubResource("CylinderMesh_4ybyv")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Billa" unique_id=2101157603]
-shape = SubResource("CylinderShape3D_eio1k")
-
-[node name="Billa2" type="RigidBody3D" parent="." unique_id=1250056956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37629312, 0.5, -4.426882)
-mass = 0.05
-physics_material_override = SubResource("PhysicsMaterial_leg64")
-gravity_scale = 0.5
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Billa2" unique_id=1335096568]
-material_override = SubResource("StandardMaterial3D_8mm7a")
-mesh = SubResource("CylinderMesh_4ybyv")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Billa2" unique_id=2146264812]
-shape = SubResource("CylinderShape3D_eio1k")
-
-[node name="Billa3" type="RigidBody3D" parent="." unique_id=1446833988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40457302, 0.5, -4.236251)
-mass = 0.05
-physics_material_override = SubResource("PhysicsMaterial_leg64")
-gravity_scale = 0.5
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Billa3" unique_id=411900077]
-material_override = SubResource("StandardMaterial3D_8mm7a")
-mesh = SubResource("CylinderMesh_4ybyv")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Billa3" unique_id=1061132785]
-shape = SubResource("CylinderShape3D_eio1k")
-
-[node name="Billa4" type="RigidBody3D" parent="." unique_id=2089535620]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04420823, 0.5, -3.57513)
-mass = 0.05
-physics_material_override = SubResource("PhysicsMaterial_leg64")
-gravity_scale = 0.5
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Billa4" unique_id=128512664]
-material_override = SubResource("StandardMaterial3D_8mm7a")
-mesh = SubResource("CylinderMesh_4ybyv")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Billa4" unique_id=971095632]
-shape = SubResource("CylinderShape3D_eio1k")
 
 [node name="Striker" type="RigidBody3D" parent="." unique_id=741533434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.5, 5.58)
@@ -109,6 +48,16 @@ mesh = SubResource("BoxMesh_gyfs4")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Striker" unique_id=372828691]
 shape = SubResource("BoxShape3D_gyfs4")
 debug_color = Color(0.9843137, 0, 0.16862746, 0.9607843)
+
+[node name="ChalkCircleZone" type="Area3D" parent="." unique_id=281767081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.854004)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ChalkCircleZone" unique_id=695816164]
+shape = SubResource("CylinderShape3D_leg64")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ChalkCircleZone" unique_id=1903338202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("TorusMesh_eio1k")
 
 [node name="Ground" type="CSGCylinder3D" parent="." unique_id=586908471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.567489, -2.0488582, -5.451851)
@@ -128,3 +77,10 @@ fov = 83.06822
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1223355619]
 script = ExtResource("3_gyfs4")
 striker_path = NodePath("../Striker")
+
+[node name="MatchManager" type="Node" parent="." unique_id=288199882]
+script = ExtResource("4_d5x1h")
+billa_scene = ExtResource("5_8mm7a")
+striker_path = NodePath("../Striker")
+chalk_zone_path = NodePath("../ChalkCircleZone")
+camera_path = NodePath("../Camera3D")

@@ -7,6 +7,8 @@ signal power_oscillating(power_percent: float)
 signal striker_launched(power_percent: float)
 ## Emitted when aiming state resets or changes ("AIMING", "CHARGING", "FIRED").
 signal launcher_state_changed(new_state: String)
+signal billa_touched(billa: BillaPiece)
+var can_control: bool = false
 
 enum LaunchState { AIMING, CHARGING, FIRED }
 
@@ -43,6 +45,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if not can_control:
+		return
 	if Input.is_action_just_pressed("action_primary"):
 		reset_striker()
 		return
@@ -165,6 +169,18 @@ func _set_aim_dots_visible(show_dots: bool) -> void:
 
 func _on_body_entered(body: Node) -> void:
 	var impact_speed: float = linear_velocity.length()
+	if body is BillaPiece:
+		billa_touched.emit(body)
 	if body is RigidBody3D and impact_speed > 1.5:
 		var rumble: float = clampf(impact_speed / max_launch_speed, 0.2, 1.0)
 		Input.start_joy_vibration(0, rumble * 0.5, rumble, 0.22)
+		
+## Allows an AI bot to aim toward a target world position and launch with a given power (20-100).
+func ai_aim_and_fire(target_world_pos: Vector3, desired_power_percent: float) -> void:
+	can_control = false
+	var flat_target := Vector3(target_world_pos.x, global_position.y, target_world_pos.z)
+	look_at(flat_target, Vector3.UP)
+	_aim_angle_y = rotation.y
+	_current_power_percent = clampf(desired_power_percent, min_power_percent, max_power_percent)
+	power_oscillating.emit(_current_power_percent)
+	_fire_striker()

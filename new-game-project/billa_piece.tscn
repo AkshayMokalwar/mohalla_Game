@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dviyvya52wyo"]
+
+[ext_resource type="Script" uid="uid://bt2560h7k37n1" path="res://src/games/billa/billa_piece.gd" id="1_yt1e2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eio1k"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.05
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_eio1k"]
+height = 0.05
+radius = 0.18
+
+[node name="BillaPiece" type="RigidBody3D" unique_id=1178343962]
+script = ExtResource("1_yt1e2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=294757876]
+mesh = SubResource("CylinderMesh_eio1k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2106833574]
+shape = SubResource("CylinderShape3D_eio1k")

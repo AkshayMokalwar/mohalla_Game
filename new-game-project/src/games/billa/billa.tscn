@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://pcpdcq03sv45"]
+
+[ext_resource type="Script" uid="uid://bt2560h7k37n1" path="res://src/games/billa/billa_piece.gd" id="1_hghem"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6v6vg"]
+friction = 0.25
+rough = true
+bounce = 0.35
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yt1e2"]
+albedo_color = Color(0.6666667, 0.6666667, 0.6666667, 1)
+metallic = 1.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jnr8y"]
+top_radius = 0.3
+bottom_radius = 0.35
+height = 0.15
+radial_segments = 20
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sf6qt"]
+height = 0.3
+radius = 0.35
+
+[node name="Billa" type="RigidBody3D" unique_id=1903372215]
+mass = 0.05
+physics_material_override = SubResource("PhysicsMaterial_6v6vg")
+gravity_scale = 0.5
+script = ExtResource("1_hghem")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1319702295]
+material_override = SubResource("StandardMaterial3D_yt1e2")
+mesh = SubResource("CylinderMesh_jnr8y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2078985842]
+shape = SubResource("CylinderShape3D_sf6qt")
