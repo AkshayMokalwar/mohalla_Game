@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_0f027"]
 [ext_resource type="Script" uid="uid://c6f7um78s5tdy" path="res://src/core/physics/striker_launcher.gd" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://bx6uaanded3uj" path="res://src/ui/power_meter_hud.gd" id="3_gyfs4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_leg64"]
 friction = 0.25
@@ -23,7 +24,7 @@ height = 0.3
 radius = 0.35
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gyfs4"]
-friction = 0.25
+friction = 0.12
 rough = true
 bounce = 0.35
 
@@ -124,3 +125,7 @@ transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.70710
 [node name="Camera3D" type="Camera3D" parent="." unique_id=879110922]
 transform = Transform3D(0.58495766, -0.5735088, 0.5735087, 0, 0.7071067, 0.7071068, -0.8110638, -0.41362756, 0.41362748, 4.8449993, 6.65, 3.1299992)
 fov = 83.06822
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1223355619]
+script = ExtResource("3_gyfs4")
+striker_path = NodePath("../Striker")
