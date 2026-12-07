@@ -13,8 +13,8 @@ enum LaunchState { AIMING, CHARGING, FIRED }
 @export_group("Power & Physics")
 @export var min_power_percent: float = 20.0
 @export var max_power_percent: float = 100.0
-@export var min_launch_speed: float = 10.0
-@export var max_launch_speed: float = 36.0
+@export var min_launch_speed: float = 5.0
+@export var max_launch_speed: float = 18.0
 @export var oscillation_speed: float = 115.0
 @export var aim_turn_speed: float = 1.8
 @export var upward_loft: float = 0.05
@@ -158,9 +158,9 @@ func _update_aim_dots(power_ratio: float) -> void:
 		_aim_dots[i].position = Vector3(0.0, 0.05, -step * current_length)
 
 
-func _set_aim_dots_visible(is_visible: bool) -> void:
+func _set_aim_dots_visible(show_dots: bool) -> void:
 	for dot: MeshInstance3D in _aim_dots:
-		dot.visible = is_visible
+		dot.visible = show_dots
 
 
 func _on_body_entered(body: Node) -> void:
