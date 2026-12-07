@@ -27,6 +27,9 @@ radius = 2.5
 inner_radius = 2.45
 outer_radius = 2.5
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hq1ik"]
+albedo_color = Color(0.5882353, 0.29411766, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leg64"]
 roughness_texture = ExtResource("1_0f027")
 roughness_texture_channel = 1
@@ -35,7 +38,7 @@ roughness_texture_channel = 1
 
 [node name="Striker" type="RigidBody3D" parent="." unique_id=741533434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.5, 5.58)
-mass = 0.25
+mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_gyfs4")
 gravity_scale = 0.9
 script = ExtResource("1_2c62f")
@@ -50,7 +53,6 @@ shape = SubResource("BoxShape3D_gyfs4")
 debug_color = Color(0.9843137, 0, 0.16862746, 0.9607843)
 
 [node name="ChalkCircleZone" type="Area3D" parent="." unique_id=281767081]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.854004)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ChalkCircleZone" unique_id=695816164]
 shape = SubResource("CylinderShape3D_leg64")
@@ -61,9 +63,10 @@ mesh = SubResource("TorusMesh_eio1k")
 
 [node name="Ground" type="CSGCylinder3D" parent="." unique_id=586908471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.567489, -2.0488582, -5.451851)
+material_override = SubResource("StandardMaterial3D_hq1ik")
 use_collision = true
-radius = 25.0
-height = 0.1
+radius = 50.0
+height = 0.001
 sides = 20
 material = SubResource("StandardMaterial3D_leg64")
 

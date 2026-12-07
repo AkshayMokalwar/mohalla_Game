@@ -12,6 +12,7 @@ height = 0.05
 radius = 0.18
 
 [node name="BillaPiece" type="RigidBody3D" unique_id=1178343962]
+mass = 0.1
 script = ExtResource("1_yt1e2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=294757876]
