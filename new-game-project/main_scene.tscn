@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c6jkds74fn2mm"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_0f027"]
 [ext_resource type="Script" uid="uid://c6f7um78s5tdy" path="res://src/core/physics/striker_launcher.gd" id="1_2c62f"]
 [ext_resource type="Script" uid="uid://bx6uaanded3uj" path="res://src/ui/power_meter_hud.gd" id="3_gyfs4"]
 [ext_resource type="Script" uid="uid://cr7mwo35qen5b" path="res://src/games/billa/billa_match_manager.gd" id="4_d5x1h"]
@@ -30,8 +29,20 @@ outer_radius = 2.5
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hq1ik"]
 albedo_color = Color(0.5882353, 0.29411766, 0, 1)
 
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_yt1e2"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_sf6qt"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jnr8y"]
+noise = SubResource("FastNoiseLite_sf6qt")
+as_normal_map = true
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leg64"]
-roughness_texture = ExtResource("1_0f027")
+albedo_color = Color(0.49019608, 0.24313726, 0.039215688, 1)
+albedo_texture = SubResource("NoiseTexture2D_yt1e2")
+metallic_specular = 0.06
+roughness = 0.0
+roughness_texture = SubResource("NoiseTexture2D_jnr8y")
 roughness_texture_channel = 1
 
 [node name="main_scene" type="Node3D" unique_id=255780825]
@@ -68,6 +79,7 @@ use_collision = true
 radius = 50.0
 height = 0.001
 sides = 20
+smooth_faces = false
 material = SubResource("StandardMaterial3D_leg64")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Ground" unique_id=1659093059]
