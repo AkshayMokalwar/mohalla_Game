@@ -83,8 +83,10 @@ func _setup_lighting_and_atmosphere() -> void:
 	sun.light_color = Color(1.0, 0.93, 0.80)
 	sun.light_energy = 1.45
 	sun.shadow_enabled = true
-	sun.shadow_bias = 0.02
-	sun.shadow_normal_bias = 1.2
+	#sun.shadow_bias = 0.02
+	#sun.shadow_normal_bias = 1.2
+	sun.shadow_bias = 0.005
+	sun.shadow_normal_bias = 0.25
 	sun.directional_shadow_max_distance = 35.0
 	sun.rotation_degrees = Vector3(-48.0, 32.0, 0.0)
 
@@ -245,9 +247,9 @@ func _build_mohalla_pebbles_and_walls() -> void:
 	coping_mat.roughness = 0.8
 
 	var wall_configs: Array[Dictionary] = [
-		{"pos": Vector3(center.x - 6.8, 0.75, center.z), "size": Vector3(0.45, 1.5, 16.0)},
-		{"pos": Vector3(center.x + 6.8, 0.75, center.z), "size": Vector3(0.45, 1.5, 16.0)},
-		{"pos": Vector3(center.x, 0.75, center.z - 6.5), "size": Vector3(14.0, 1.5, 0.45)}
+		{"pos": Vector3(center.x - 6.8, 0.65, center.z), "size": Vector3(0.45, 1.5, 16.0)},
+		{"pos": Vector3(center.x + 6.8, 0.65, center.z), "size": Vector3(0.45, 1.5, 16.0)},
+		{"pos": Vector3(center.x, 0.65, center.z - 6.5), "size": Vector3(14.0, 1.5, 0.45)}
 	]
 
 	for cfg: Dictionary in wall_configs:
@@ -283,7 +285,6 @@ func _on_striker_landed_impact(impact_pos: Vector3, power_percent: float) -> voi
 			var dir: Vector3 = (diff.normalized() + Vector3.UP * 0.45).normalized()
 			pebble.apply_central_impulse(dir * force_scale * (1.0 - dist / shock_radius))
 
-
 func _build_yellow_black_arena_markings() -> void:
 	var old_mesh := _chalk_zone.get_node_or_null("MeshInstance3D") as MeshInstance3D
 	if old_mesh != null:
@@ -293,17 +294,17 @@ func _build_yellow_black_arena_markings() -> void:
 	yellow_mat.albedo_color = Color(1.0, 0.86, 0.05)
 	yellow_mat.emission_enabled = true
 	yellow_mat.emission = Color(1.0, 0.82, 0.0)
-	yellow_mat.emission_energy_multiplier = 0.55
+	yellow_mat.emission_energy_multiplier = 0.45
 
 	var black_mat := StandardMaterial3D.new()
 	black_mat.albedo_color = Color(0.07, 0.07, 0.07)
-	black_mat.roughness = 0.55
+	black_mat.roughness = 0.6
 
 	var markings_root := Node3D.new()
 	markings_root.name = "ArenaMarkings"
 	get_parent().add_child.call_deferred(markings_root)
 
-	# 1. Exact Yellow-Black Target Circle
+	# 1. Ground-flush Yellow-Black Target Circle (no floating shadow!)
 	var center: Vector3 = _get_circle_center()
 	var segments: int = 32
 	var seg_length: float = (TAU * circle_radius) / float(segments) * 0.93
@@ -311,18 +312,19 @@ func _build_yellow_black_arena_markings() -> void:
 		var angle: float = (float(i) / float(segments)) * TAU
 		var seg := MeshInstance3D.new()
 		var box := BoxMesh.new()
-		box.size = Vector3(0.10, 0.008, seg_length)
+		box.size = Vector3(0.10, 0.003, seg_length)
 		seg.mesh = box
 		seg.material_override = yellow_mat if (i % 2 == 0) else black_mat
+		seg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		seg.position = Vector3(
 			center.x + cos(angle) * circle_radius,
-			0.005,
+			0.002,
 			center.z + sin(angle) * circle_radius
 		)
 		seg.rotation.y = -angle
 		markings_root.add_child(seg)
 
-	# 2. Horizontal Bowler Crease Line 0.80m in front of Striker
+	# 2. Ground-flush Bowler Crease Line 0.80m in front of Striker
 	var striker_flat := Vector3(_striker.global_position.x, 0.0, _striker.global_position.z)
 	var throw_dir: Vector3 = (center - striker_flat).normalized()
 	var right_dir := Vector3(-throw_dir.z, 0.0, throw_dir.x)
@@ -335,15 +337,15 @@ func _build_yellow_black_arena_markings() -> void:
 	for j: int in range(stripe_count):
 		var stripe := MeshInstance3D.new()
 		var box := BoxMesh.new()
-		box.size = Vector3(0.13, 0.008, stripe_w)
+		box.size = Vector3(0.13, 0.003, stripe_w)
 		stripe.mesh = box
 		stripe.material_override = yellow_mat if (j % 2 == 0) else black_mat
+		stripe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var offset: float = -line_width * 0.5 + (float(j) + 0.5) * stripe_w
-		stripe.position = crease_center + right_dir * offset + Vector3(0.0, 0.005, 0.0)
+		stripe.position = crease_center + right_dir * offset + Vector3(0.0, 0.002, 0.0)
 		stripe.rotation.y = crease_angle_y
 		markings_root.add_child(stripe)
-
-
+		
 func _unhandled_input(event: InputEvent) -> void:
 	if _state != MatchState.NOMINATE_TARGET:
 		return
